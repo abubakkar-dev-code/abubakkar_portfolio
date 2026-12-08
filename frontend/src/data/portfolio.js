@@ -1,6 +1,7 @@
 import servicePreview from '../assets/Screenshot 2026-08-10 081420.png';
 import ecommercePreview from '../assets/ecommerce-platform.jpg';
 import realEstatePreview from '../assets/real-estate-task.webp';
+import resumeFile from '../assets/ABUBAKKAR A.pdf';
 
 export const navigation = [
   { id: 'home', label: 'Home' },
@@ -8,15 +9,16 @@ export const navigation = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export const skills = [
   { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'React Native'] },
-  { category: 'Backend', items: ['Node.js', 'Express', 'MongoDB', 'REST APIs', 'Authentication'] },
-  { category: 'AI tools', items: ['Antigravity', 'Codex', 'Ollama'] },
-  { category: 'Developer tools', items: ['Git', 'GitHub', 'AWS', 'CI/CD'] },
+  { category: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Authentication'] },
+  { category: 'Databases', items: ['MongoDB'] },
+  { category: 'AI tools and integration', items: ['Antigravity', 'Codex', 'Ollama'] },
+  { category: 'Developer tools', items: ['Git', 'GitHub'] },
+  { category: 'Cloud and deployment', items: ['AWS', 'CI/CD'] },
 ];
 
 export const projectCategories = [
@@ -25,7 +27,7 @@ export const projectCategories = [
   { id: 'other', label: 'Other projects' },
 ];
 
-export const featuredProjects = [
+export const projects = [
   {
     title: 'E-commerce Platform',
     category: 'full-stack-ai',
@@ -59,19 +61,18 @@ export const featuredProjects = [
       { label: 'GitHub', url: 'https://github.com/abubakkar-dev-code/Real-Estate-Task' },
     ],
   },
+  {
+    title: 'Enterprise Service Management Platform',
+    category: 'design',
+    description: 'A service management interface for handling enterprise requests and workflows.',
+    image: servicePreview,
+    technologies: ['React', 'Redux', 'Tailwind CSS'],
+    links: [
+      { label: 'Live link', url: 'https://react-landing-page-tailwind-css-theta.vercel.app/' },
+      { label: 'GitHub', url: 'https://github.com/abubakkar-dev-code/react-landing-page-tailwind-css' },
+    ],
+  },
 ];
-
-export const previousProject = {
-  title: 'Enterprise Service Management Platform',
-  category: 'design',
-  description: 'A service management interface for handling enterprise requests and workflows.',
-  image: servicePreview,
-  technologies: ['React', 'Redux', 'Tailwind CSS'],
-  links: [
-    { label: 'Live link', url: 'https://react-landing-page-tailwind-css-theta.vercel.app/' },
-    { label: 'GitHub', url: 'https://github.com/abubakkar-dev-code/react-landing-page-tailwind-css' },
-  ],
-};
 
 export const experience = [
   {
@@ -96,6 +97,13 @@ export const certifications = [
 ];
 
 export const defaultProfile = {
+  name: 'Abubakkar A',
+  role: 'a full-stack developer',
+  location: 'Chennai, India',
+  about: [
+    'I build applications from the interface through to the API and database. My work includes responsive React interfaces, mobile apps with React Native, and backend services with Node.js and MongoDB.',
+    'I’m currently developing my skills in system design, AWS, and AI engineering.',
+  ],
   email: 'abubakkarm620@gmail.com',
   phone: '+91 8072062979',
   socialLinks: [
@@ -103,3 +111,5 @@ export const defaultProfile = {
     'https://www.linkedin.com/in/abubakkar-a-a-692504267/',
   ],
 };
+
+export const defaultResume = { url: resumeFile, external: false };
