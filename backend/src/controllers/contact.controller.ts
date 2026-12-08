@@ -2,6 +2,31 @@ import { NextFunction, Request, Response } from "express";
 import ApiError from "../utils/api-error.js";
 import Contact from "../models/contact.module.js";
 import ApiResponse from "../utils/api-response.js";
+import { z } from "zod";
+import { emailContactMessage } from "../services/contact-mail.service.js";
+
+const contactMessageSchema = z.object({
+  name: z.string().trim().min(1).max(100).regex(/^[^\r\n]+$/),
+  email: z.email().max(254),
+  phone: z.string().trim().max(32).regex(/^\+?[0-9 ().-]+$/)
+    .refine((phone) => /^\d{7,15}$/.test(phone.replace(/\D/g, ""))),
+  message: z.string().trim().min(1).max(5000),
+});
+
+export const sendContact = async (req: Request, res: Response, next: NextFunction) => {
+  const parsed = contactMessageSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return next(new ApiError(400, "Enter a name, valid email and phone number, and a message up to 5,000 characters."));
+  }
+
+  try {
+    await emailContactMessage(parsed.data);
+    return res.status(200).json(new ApiResponse("Your message was sent.", null));
+  } catch (error) {
+    console.error("Portfolio contact email failed", error instanceof Error ? error.name : "Unknown error");
+    return next(new ApiError(503, "Your message could not be sent. Please try again."));
+  }
+};
 
 export const createContact = async (
   req: Request,

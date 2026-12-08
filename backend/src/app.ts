@@ -12,8 +12,17 @@ import contactRoutes from "./routes/contact.route.js";
 import cors from "cors";
 
 const app = express();
+const allowedOrigins = [
+  "http://127.0.0.1:5500",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...(process.env.FRONTEND_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
 app.use(express.json());
-app.use(cors({ origin: "http://127.0.0.1:5500" }));
+app.use(cors({ origin: allowedOrigins }));
 app.use("/api/profile", profileRouter);
 app.use("/api/category", categoryRouter);
 app.use("/api/skill", skillRouter);
