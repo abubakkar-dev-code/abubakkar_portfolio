@@ -17,6 +17,7 @@ function projectKey(title) {
 
 function getAdditionalProjects(projects) {
   const titles = new Set(featuredProjects.map(({ title }) => projectKey(title)));
+  const previousProjectKey = projectKey(previousProject.title);
   const additionalProjects = [];
 
   for (const project of projects) {
@@ -28,6 +29,7 @@ function getAdditionalProjects(projects) {
     titles.add(key);
     additionalProjects.push({
       title: project.title,
+      category: key === previousProjectKey ? previousProject.category : 'other',
       description: project.shortDescription || project.description,
       image: webUrl(project.images?.[0]),
       technologies: Array.isArray(project.technologies) ? project.technologies : [],
@@ -39,7 +41,7 @@ function getAdditionalProjects(projects) {
     });
   }
 
-  if (!titles.has(projectKey(previousProject.title))) {
+  if (!titles.has(previousProjectKey)) {
     additionalProjects.push(previousProject);
   }
 

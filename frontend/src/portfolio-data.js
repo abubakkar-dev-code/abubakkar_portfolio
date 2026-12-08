@@ -8,6 +8,7 @@ export const navigation = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'certifications', label: 'Certifications' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -18,9 +19,16 @@ export const skills = [
   { category: 'Developer tools', items: ['Git', 'GitHub', 'AWS', 'CI/CD'] },
 ];
 
+export const projectCategories = [
+  { id: 'full-stack-ai', label: 'Full-stack and AI projects' },
+  { id: 'design', label: 'Design projects' },
+  { id: 'other', label: 'Other projects' },
+];
+
 export const featuredProjects = [
   {
     title: 'E-commerce Platform',
+    category: 'full-stack-ai',
     description: 'An online storefront for browsing products and shopping in one place.',
     image: ecommercePreview,
     imageAlt: 'Green paper shopping bag on a pale mint background',
@@ -33,6 +41,7 @@ export const featuredProjects = [
   },
   {
     title: 'AI-powered Job Portal',
+    category: 'full-stack-ai',
     description: 'I’m working on a job portal that uses AI to help people discover relevant opportunities.',
     preview: 'jobs',
     technologies: ['AI'],
@@ -40,6 +49,7 @@ export const featuredProjects = [
   },
   {
     title: 'Real Estate Task',
+    category: 'design',
     description: 'A real estate website design with GSAP animations.',
     image: realEstatePreview,
     imageAlt: 'Hero artwork from the Real Estate Task website',
@@ -53,6 +63,7 @@ export const featuredProjects = [
 
 export const previousProject = {
   title: 'Enterprise Service Management Platform',
+  category: 'design',
   description: 'A service management interface for handling enterprise requests and workflows.',
   image: servicePreview,
   technologies: ['React', 'Redux', 'Tailwind CSS'],
@@ -64,11 +75,6 @@ export const previousProject = {
 
 export const experience = [
   {
-    dates: '2026–present',
-    title: 'Full-stack and generative AI studies',
-    details: 'Exploring how embeddings and vector databases can support intelligent search in web applications.',
-  },
-  {
     dates: '2025–2026',
     title: 'AOI Programmer',
     organization: 'Foxconn Technologies',
@@ -78,6 +84,14 @@ export const experience = [
     title: 'MERN Stack Developer',
     organization: 'Yoho Technologies Pvt. Ltd.',
     details: 'Built reusable React interfaces, integrated APIs into React Native apps, and worked on debugging and performance across the MERN stack.',
+  },
+];
+
+export const certifications = [
+  {
+    dates: '2026–present',
+    title: 'Full-stack and generative AI studies',
+    details: 'Learning to build full-stack web applications and integrate generative AI into features and user workflows.',
   },
 ];
 

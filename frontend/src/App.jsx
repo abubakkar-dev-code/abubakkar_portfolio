@@ -1,15 +1,73 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import codingHero from '../assets/coding-hero.jpg';
 import resume from '../assets/ABUBAKKAR A.pdf';
-import { experience, navigation, skills } from './portfolio-data.js';
+import { certifications, experience, navigation, projectCategories, skills } from './portfolio-data.js';
 import { usePortfolio } from './usePortfolio.js';
 
 function ExternalLink({ href, children }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{children} <span aria-hidden="true">↗</span></a>;
 }
 
+function useActiveSection() {
+  const [activeSection, setActiveSection] = useState(() => {
+    const id = window.location.hash.slice(1);
+    return navigation.some((item) => item.id === id) ? id : 'home';
+  });
+
+  useEffect(() => {
+    const sections = navigation.map(({ id }) => document.getElementById(id));
+    const [firstSection] = sections;
+    const lastSection = sections.at(-1);
+    const nav = document.getElementById('main-nav');
+    const currentAnchor = () => sections.find(({ id }) => `#${id}` === window.location.hash);
+    let anchor = currentAnchor();
+    let wasAtBottom = false;
+
+    function updateActiveSection() {
+      const { scrollHeight, clientHeight } = document.documentElement;
+      const atBottom = window.scrollY > 0 && window.scrollY + clientHeight >= scrollHeight - 1;
+
+      // Near the bottom, multiple anchors can scroll to the same position.
+      if (wasAtBottom && !atBottom) anchor = undefined;
+      wasAtBottom = atBottom;
+      const marker = parseFloat(getComputedStyle(firstSection).scrollMarginTop) + 1;
+      const visibleSection = sections.findLast((section) => section.getBoundingClientRect().top <= marker);
+      const bottomSection = anchor && anchor.getBoundingClientRect().top > marker ? anchor : lastSection;
+      setActiveSection((atBottom ? bottomSection : visibleSection ?? firstSection).id);
+    }
+
+    function handleHashChange() {
+      anchor = currentAnchor();
+      wasAtBottom = false;
+      updateActiveSection();
+    }
+
+    function handleNavClick(event) {
+      // Clicking the same hash again does not fire a hashchange event.
+      if (event.target.closest('a')?.hash === window.location.hash) handleHashChange();
+    }
+
+    anchor?.scrollIntoView({ behavior: 'instant' });
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('hashchange', handleHashChange);
+    nav.addEventListener('click', handleNavClick);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+      window.removeEventListener('hashchange', handleHashChange);
+      nav.removeEventListener('click', handleNavClick);
+    };
+  }, []);
+
+  return activeSection;
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const activeSection = useActiveSection();
 
   return (
     <header className="site-header">
@@ -29,7 +87,14 @@ function Header() {
         </button>
         <nav id="main-nav" className={menuOpen ? 'site-nav is-open' : 'site-nav'} aria-label="Main navigation">
           {navigation.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={activeSection === id ? 'location' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </a>
           ))}
         </nav>
       </div>
@@ -122,7 +187,7 @@ function ProjectCard({ project }) {
     <article className="project-card">
       <ProjectPreview key={project.image || project.title} project={project} />
       <div className="project-copy">
-        <h3>{project.title}</h3>
+        <h4>{project.title}</h4>
         {project.description && <p>{project.description}</p>}
         {project.technologies?.length > 0 && (
           <ul className="tags">
@@ -145,20 +210,30 @@ function Projects({ projects }) {
   return (
     <section className="section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
-      <div className="project-grid">
-        {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
-      </div>
+      {projectCategories.map(({ id, label }) => {
+        const categoryProjects = projects.filter((project) => project.category === id);
+        if (categoryProjects.length === 0) return null;
+
+        return (
+          <div className="project-category" key={id}>
+            <h3>{label}</h3>
+            <div className="project-grid">
+              {categoryProjects.map((project) => <ProjectCard key={project.title} project={project} />)}
+            </div>
+          </div>
+        );
+      })}
     </section>
   );
 }
 
-function Experience() {
+function TimelineSection({ id, title, entries }) {
   return (
-    <section className="section split-section" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
+    <section className="section split-section" id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{title}</h2>
       <ol className="timeline">
-        {experience.map(({ dates, title, organization, details }) => (
-          <li key={dates}>
+        {entries.map(({ dates, title, organization, details }) => (
+          <li key={title}>
             <p className="dates">{dates}</p>
             <div>
               <h3>{title}</h3>
@@ -213,7 +288,8 @@ export default function App() {
           <About />
           <Skills />
           <Projects projects={projects} />
-          <Experience />
+          <TimelineSection id="experience" title="Experience" entries={experience} />
+          <TimelineSection id="certifications" title="Certifications" entries={certifications} />
         </div>
       </main>
       <Contact profile={profile} />
