@@ -13,10 +13,10 @@ export const navigation = [
 ];
 
 export const skills = [
-  { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'React Native'] },
-  { category: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Authentication'] },
+  { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'React Native','Next JS'] },
+  { category: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'Authentication','Socket.IO','web sockets'] },
   { category: 'Databases', items: ['MongoDB'] },
-  { category: 'AI tools and integration', items: ['Antigravity', 'Codex', 'Ollama'] },
+  { category: 'AI tools and integration', items: ['Antigravity', 'Codex', 'Ollama','Rag'] },
   { category: 'Developer tools', items: ['Git', 'GitHub'] },
   { category: 'Cloud and deployment', items: ['AWS', 'CI/CD'] },
 ];

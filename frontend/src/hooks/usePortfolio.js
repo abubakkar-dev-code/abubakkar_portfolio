@@ -16,7 +16,6 @@ export default function usePortfolio(requestedEndpoints = endpoints) {
           setResources((current) => ({ ...current, [endpoint]: data }));
         }
       }).catch(() => {
-        // Keep the bundled content for resources that are unavailable.
       });
     }
     return () => controller.abort();
